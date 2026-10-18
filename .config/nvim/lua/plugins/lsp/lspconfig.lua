@@ -2,26 +2,44 @@ return {
     "neovim/nvim-lspconfig",
     event = { "BufReadPre", "BufNewFile" },
     dependencies = {
-        "hrsh7th/cmp-nvim-lsp",
+        "saghen/blink.cmp",
         { "antosha417/nvim-lsp-file-operations", config = true },
-        { "folke/neodev.nvim", opts = {} },
     },
 
     config = function()
-        local cmp_nvim_lsp = require("cmp_nvim_lsp")
         local keymap = vim.keymap
 
-        vim.diagnostic.config {
-          virtual_text = false,
-          update_in_insert = true,
-        }
+        vim.diagnostic.config({
+            virtual_text = false,
+            virtual_lines = { current_line = true }, -- full message under the cursor line only
+            update_in_insert = true,
+            signs = {
+                text = {
+                    [vim.diagnostic.severity.ERROR] = "✘ ",
+                    [vim.diagnostic.severity.WARN] = "▲ ",
+                    [vim.diagnostic.severity.HINT] = "⚑ ",
+                    [vim.diagnostic.severity.INFO] = "» ",
+                },
+            },
+        })
 
+        -- [d, ]d and K are built-in since Nvim 0.11
         vim.api.nvim_create_autocmd("LspAttach", {
             group = vim.api.nvim_create_augroup("UserLspConfig", {}),
             callback = function(ev)
                 -- Buffer local mappings.
                 -- See `:help vim.lsp.*` for documentation on any of the below functions
                 local opts = { buffer = ev.buf, silent = true }
+                local client = vim.lsp.get_client_by_id(ev.data.client_id)
+
+                -- pyright handles hover, ruff only lints and fixes
+                if client and client.name == "ruff" then
+                    client.server_capabilities.hoverProvider = false
+                end
+
+                if client and client:supports_method("textDocument/inlayHint") then
+                    vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
+                end
 
                 -- set keybinds
                 opts.desc = "Show LSP references"
@@ -51,67 +69,30 @@ return {
                 opts.desc = "Show line diagnostics"
                 keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts) -- show diagnostics for line
 
-                opts.desc = "Go to previous diagnostic"
-                keymap.set("n", "[d", vim.diagnostic.goto_prev, opts) -- jump to previous diagnostic in buffer
-
-                opts.desc = "Go to next diagnostic"
-                keymap.set("n", "]d", vim.diagnostic.goto_next, opts) -- jump to next diagnostic in buffer
-
-                opts.desc = "Show documentation for what is under cursor"
-                keymap.set("n", "K", vim.lsp.buf.hover, opts) -- show documentation for what is under cursor
-
                 opts.desc = "Restart LSP"
                 keymap.set("n", "<leader>rs", ":LspRestart<CR>", opts) -- mapping to restart lsp if necessary
+
+                opts.desc = "Toggle inlay hints"
+                keymap.set("n", "<leader>rh", function()
+                    vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = ev.buf }), { bufnr = ev.buf })
+                end, opts)
             end,
         })
 
         -- used to enable autocompletion (assign to every lsp server config)
-        local capabilities = cmp_nvim_lsp.default_capabilities()
-
-        vim.diagnostic.config({
-            signs = {
-                text = {
-                    [vim.diagnostic.severity.ERROR] = "✘ ",
-                    [vim.diagnostic.severity.WARN] = "▲ ",
-                    [vim.diagnostic.severity.HINT] = "⚑ ",
-                    [vim.diagnostic.severity.INFO] = "» ",
-            },
-          },
-        })
-
         vim.lsp.config("*", {
-            capabilities = capabilities,
+            capabilities = require("blink.cmp").get_lsp_capabilities(),
         })
 
-        vim.lsp.config("svelte", {
-            on_attach = function(client, bufnr)
-                vim.api.nvim_create_autocmd("BufWritePost", {
-                    pattern = { "*.js", "*.ts" },
-                    callback = function(ctx)
-                        -- Here use ctx.match instead of ctx.file
-                        client.notify("$/onDidChangeTsOrJsFile", { uri = ctx.match })
-                    end,
-                })
-            end,
+        vim.lsp.config("ruff", {
+            init_options = {
+                settings = { lineLength = 150 }, -- same as the format keymaps
+            },
         })
-
-        vim.lsp.config("pyright", {
-            filetypes = { "py", "python" },
-        })
-
-        vim.lsp.config("bashls", {
-            cmd = { 'bash-language-server', 'start' },
-            filetypes = { "sh", "bash" },
-        })
-        -- vim.lsp.enable 'bashls'
 
         vim.lsp.config("lua_ls", {
             settings = {
                 Lua = {
-                    -- make the language server recognize "vim" global
-                    diagnostics = {
-                        globals = { "vim" },
-                    },
                     completion = {
                         callSnippet = "Replace",
                     },

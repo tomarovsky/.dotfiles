@@ -3,11 +3,21 @@ return {
   event = "VeryLazy",
   init = function()
     vim.o.timeout = true
-    vim.o.timeoutlen = 2000
+    vim.o.timeoutlen = 500
   end,
   opts = {
-    -- your configuration comes here
-    -- or leave it empty to use the default settings
-    -- refer to the configuration section below
+    spec = {
+      { "<leader>a", group = "Claude Code" },
+      { "<leader>c", group = "Code" },
+      { "<leader>e", group = "Explorer" },
+      { "<leader>f", group = "Find" },
+      { "<leader>h", group = "Git hunks" },
+      { "<leader>i", group = "Format" },
+      { "<leader>j", group = "REPL" },
+      { "<leader>l", group = "LazyGit" },
+      { "<leader>r", group = "LSP" },
+      { "<leader>s", group = "Splits" },
+      { "<leader>x", group = "Trouble" },
+    },
   },
 }

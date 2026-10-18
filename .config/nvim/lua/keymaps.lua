@@ -1,14 +1,7 @@
-vim.g.mapleader = " "
-
 local keymap = vim.keymap
 
--- -- clipboard
-vim.opt.clipboard = "unnamedplus"
--- keymap.set({"n", "v", "x"}, '<leader>y', '"+y', { noremap = true, silent = true, desc = 'Yank to clipboard' })
--- keymap.set({"n"}, '<leader>yy', '"+yy', { noremap = true, silent = true, desc = 'Yank line to clipboard' })
-
--- folding with the spacebar
-keymap.set("n", "<Space><Space>", "za")
+-- toggle fold (moved off <Space><Space> so which-key doesn't wait after <leader>)
+keymap.set("n", "<leader>z", "za", { desc = "Toggle fold" })
 
 -- tabs
 keymap.set("n",    "<Tab>",         ">>",  { noremap = true, silent = true })
@@ -30,7 +23,6 @@ keymap.set("n", "<leader>sx", "<cmd>close<CR>", { desc = "Close current split" }
 
 keymap.set("n", "<S-l>", "<cmd>bn<CR>", { desc = "Go to next tab" })
 keymap.set("n", "<S-h>", "<cmd>bp<CR>", { desc = "Go to previous tab" })
-keymap.set("n", "<C-S-x>", "<cmd>bd<CR>", { desc = "Close tab" })
 
 
 -- auto formaters

@@ -17,8 +17,8 @@ return {
       -- list of servers for mason to install
       ensure_installed = {
         "pyright",
-        "bashls"
-        -- "ruff_lsp"
+        "bashls",
+        "ruff",
       },
     })
 

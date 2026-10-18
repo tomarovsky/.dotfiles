@@ -16,59 +16,6 @@ local ensure_installed = {
   "vimdoc",
 }
 
--- incremental selection was dropped in nvim-treesitter `main`, so keep a
--- minimal implementation here: a per-buffer stack of the selected nodes
-local stacks = {}
-
-local function select_node(node)
-  local srow, scol, erow, ecol = node:range()
-  if ecol == 0 then
-    erow = erow - 1
-    ecol = #(vim.api.nvim_buf_get_lines(0, erow, erow + 1, false)[1] or "")
-  end
-  vim.fn.setpos("'<", { 0, srow + 1, scol + 1, 0 })
-  vim.fn.setpos("'>", { 0, erow + 1, ecol, 0 })
-  vim.cmd("normal! gv")
-end
-
-local function init_selection()
-  local node = vim.treesitter.get_node()
-  if not node then
-    return
-  end
-  stacks[vim.api.nvim_get_current_buf()] = { node }
-  select_node(node)
-end
-
-local function node_incremental()
-  local stack = stacks[vim.api.nvim_get_current_buf()]
-  if not stack or #stack == 0 then
-    return init_selection()
-  end
-
-  local node = stack[#stack]
-  local parent = node:parent()
-  -- skip parents that cover exactly the same region
-  while parent and vim.deep_equal({ node:range() }, { parent:range() }) do
-    parent = parent:parent()
-  end
-  if not parent then
-    return select_node(node)
-  end
-
-  table.insert(stack, parent)
-  select_node(parent)
-end
-
-local function node_decremental()
-  local stack = stacks[vim.api.nvim_get_current_buf()]
-  if not stack or #stack < 2 then
-    return
-  end
-  table.remove(stack)
-  select_node(stack[#stack])
-end
-
 return {
   "nvim-treesitter/nvim-treesitter",
   branch = "main",
@@ -93,14 +40,9 @@ return {
       end,
     })
 
-    vim.api.nvim_create_autocmd("BufDelete", {
-      callback = function(args)
-        stacks[args.buf] = nil
-      end,
-    })
-
-    vim.keymap.set("n", "<C-space>", init_selection, { desc = "Init selection" })
-    vim.keymap.set("x", "<C-space>", node_incremental, { desc = "Increment selection" })
-    vim.keymap.set("x", "<bs>", node_decremental, { desc = "Decrement selection" })
+    -- incremental selection on top of the built-in `an`/`in` (Nvim 0.12)
+    vim.keymap.set("n", "<C-space>", "van", { remap = true, desc = "Init selection" })
+    vim.keymap.set("x", "<C-space>", "an", { remap = true, desc = "Increment selection" })
+    vim.keymap.set("x", "<bs>", "in", { remap = true, desc = "Decrement selection" })
   end,
 }
