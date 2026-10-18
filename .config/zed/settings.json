@@ -7,8 +7,20 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "tabs": {
+    "git_status": true,
+    "file_icons": true,
+  },
+  "show_whitespaces": "selection",
+  "scrollbar": {
+    "show": "auto"
+  },
+  "cursor_blink": false,
+  "proxy": "",
+  "auto_update": false,
+  "accessible_mode": false,
   "markdown_preview": {
-    
+
   },
   "base_keymap": "TextMate",
   "ui_font_family": "JetBrains Mono",

@@ -66,11 +66,11 @@
         { "task_name": "lazygit", "reveal_target": "center" },
       ],
 
-      // github dash
-      "space g h": [
-        "task::Spawn",
-        { "task_name": "dash", "reveal_target": "center" },
-      ],
+      // // github dash
+      // "space g h": [
+      //   "task::Spawn",
+      //   { "task_name": "dash", "reveal_target": "center" },
+      // ],
 
       // move between tabs
       "space o": "tab_switcher::Toggle",
@@ -83,10 +83,10 @@
       "space a i": "assistant::InlineAssist",
 
       // searches
-      "space s f": "file_finder::Toggle",
-      "space s g": "pane::DeploySearch",
+      "space f f": "file_finder::Toggle",
+      "space f s": "pane::DeploySearch",
       "space space": "outline::Toggle",
-      "space s s": "project_symbols::Toggle",
+      "space f g": "project_symbols::Toggle",
 
       // open recent project
       "space s p": ["projects::OpenRecent", { "create_new_window": false }],
