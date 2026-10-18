@@ -1,5 +1,5 @@
     layout {
-        gaps 10 // Gap between windows
+        gaps 8 // Gap between windows
 
         focus-ring {
             width 1

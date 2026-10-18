@@ -8,6 +8,11 @@ output "eDP-1" {
     scale 1 // No scaling (use 2 for HiDPI)
 }
 
+output "HDMI-A-1" {
+    mode "1920x1080@60"
+    scale 1
+}
+
 overview {
     zoom 0.4
 }
