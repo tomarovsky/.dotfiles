@@ -62,6 +62,11 @@
     "trust_all_worktrees": true
   },
   "vim_mode": true,
+  // like neovim which-key: show pending keybinding hints (e.g. after space)
+  "which_key": {
+    "enabled": true,
+    "delay_ms": 300
+  },
   // like neovim: no formatting or whitespace cleanup on save
   "format_on_save": "off",
   "remove_trailing_whitespace_on_save": false,

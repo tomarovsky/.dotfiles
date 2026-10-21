@@ -34,6 +34,9 @@
       "ctrl-s": "workspace::Save",
       "ctrl-shift-s": "workspace::SaveWithoutFormat",
 
+      // unbind lone space (vim: move right) so space-prefixed chords don't time out
+      "space": null,
+
       // split pane
       "space s v": "pane::SplitRight",
       "space s h": "pane::SplitDown",
