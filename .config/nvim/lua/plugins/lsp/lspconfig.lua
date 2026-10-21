@@ -10,8 +10,9 @@ return {
         local keymap = vim.keymap
 
         vim.diagnostic.config({
-            virtual_text = false,
-            virtual_lines = { current_line = true }, -- full message under the cursor line only
+            virtual_text = { current_line = true, prefix = "●", spacing = 3 }, -- message at end of cursor line only
+            virtual_lines = false,
+            float = { border = "rounded", source = true }, -- full message via <C-w>d
             update_in_insert = true,
             signs = {
                 text = {

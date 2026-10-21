@@ -7,6 +7,8 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "agent_ui_font_size": 15.0,
+  "buffer_line_height": "comfortable",
   "tabs": {
     "git_status": true,
     "file_icons": true,
@@ -60,13 +62,17 @@
     "trust_all_worktrees": true
   },
   "vim_mode": true,
+  // like neovim: no formatting or whitespace cleanup on save
+  "format_on_save": "off",
+  "remove_trailing_whitespace_on_save": false,
+  "ensure_final_newline_on_save": false,
   "icon_theme": {
     "mode": "dark",
     "light": "Zed (Default)",
     "dark": "Zed (Default)"
   },
-  "ui_font_size": 16,
-  "buffer_font_size": 15,
+  "ui_font_size": 16.0,
+  "buffer_font_size": 15.0,
   "theme": {
     "mode": "dark",
     "light": "Gruvbox Light Hard",

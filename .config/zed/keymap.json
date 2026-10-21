@@ -35,25 +35,31 @@
       "ctrl-shift-s": "workspace::SaveWithoutFormat",
 
       // split pane
-      "space |": "pane::SplitRight",
-      "space _": "pane::SplitDown",
-      "space x": "pane::CloseActiveItem",
+      "space s v": "pane::SplitRight",
+      "space s h": "pane::SplitDown",
+      "space s x": "pane::JoinIntoNext",
 
       // LSP related
       "shift-k": "editor::Hover",
-      "space f": "editor::Format",
       "space c a": "editor::ToggleCodeActions",
       "space r n": "editor::Rename",
-      "g r": "editor::FindAllReferences",
+      "g shift-r": "editor::FindAllReferences",
+      "g i": "editor::GoToImplementation",
+      "g t": "editor::GoToTypeDefinition",
       "] d": "editor::GoToDiagnostic",
       "[ d": "editor::GoToPreviousDiagnostic",
 
-      // git hunk navigation
+      // git hunks
       "] h": "editor::GoToHunk",
       "[ h": "editor::GoToPreviousHunk",
-      "space g s": "git::ToggleStaged",
-      "space g d": "git::Diff",
-      "space g r": "git::Restore",
+      "space h s": "git::ToggleStaged",
+      "space h r": "git::Restore",
+      "space h S": "git::StageFile",
+      "space h R": "git::RestoreFile",
+      "space h p": "editor::ToggleSelectedDiffHunks",
+      "space h b": "git::Blame",
+      "space h B": "editor::ToggleGitBlameInline",
+      "space h d": "git::Diff",
 
       // left dock
       "space e": "pane::RevealInProjectPanel",
@@ -61,16 +67,10 @@
       "space g p": "git_panel::ToggleFocus",
 
       // lazygit
-      "space g g": [
+      "space l g": [
         "task::Spawn",
         { "task_name": "lazygit", "reveal_target": "center" },
       ],
-
-      // // github dash
-      // "space g h": [
-      //   "task::Spawn",
-      //   { "task_name": "dash", "reveal_target": "center" },
-      // ],
 
       // move between tabs
       "space o": "tab_switcher::Toggle",
@@ -79,7 +79,10 @@
       "shift-q": "pane::CloseActiveItem",
 
       // AI related
-      "space a a": "agent::ToggleFocus",
+      "space a c": "agent::ToggleFocus",
+      "space a f": "agent::ToggleFocus",
+      "space a a": "agent::KeepAll",
+      "space a d": "agent::RejectAll",
       "space a i": "assistant::InlineAssist",
 
       // searches
@@ -134,9 +137,9 @@
     "context": "EmptyPane || SharedScreen || KeyContextView",
     "bindings": {
       // searches
-      "space s f": "file_finder::Toggle",
-      "space s g": "pane::DeploySearch",
-      "space s s": "project_symbols::Toggle",
+      "space f f": "file_finder::Toggle",
+      "space f s": "pane::DeploySearch",
+      "space f g": "project_symbols::Toggle",
       "space s p": ["projects::OpenRecent", { "create_new_window": false }],
 
       // tabs
@@ -150,17 +153,14 @@
 
       // git
       "space g p": "git_panel::ToggleFocus",
-      "space g g": [
+      "space l g": [
         "task::Spawn",
         { "task_name": "lazygit", "reveal_target": "center" },
       ],
-      "space g h": [
-        "task::Spawn",
-        { "task_name": "dash", "reveal_target": "center" },
-      ],
 
       // AI
-      "space a a": "agent::ToggleFocus",
+      "space a c": "agent::ToggleFocus",
+      "space a f": "agent::ToggleFocus",
     },
   },
 
@@ -172,7 +172,7 @@
   {
     "context": "AgentPanel > Markdown",
     "bindings": {
-      "space a a": "workspace::ToggleRightDock",
+      "space a c": "workspace::ToggleRightDock",
     },
   },
   {
@@ -214,19 +214,15 @@
       "escape": "workspace::ToggleLeftDock",
 
       // searches
-      "space s f": "file_finder::Toggle",
-      "space s g": "pane::DeploySearch",
+      "space f f": "file_finder::Toggle",
+      "space f s": "pane::DeploySearch",
       "space s p": ["projects::OpenRecent", { "create_new_window": false }],
 
       // git
       "space g p": "git_panel::ToggleFocus",
-      "space g g": [
+      "space l g": [
         "task::Spawn",
         { "task_name": "lazygit", "reveal_target": "center" },
-      ],
-      "space g h": [
-        "task::Spawn",
-        { "task_name": "dash", "reveal_target": "center" },
       ],
     },
   },
@@ -278,15 +274,6 @@
   // =========================
   // VIM/EDITOR MODE KEYBINDINGS
   // =========================
-
-  // code action (vim operator)
-  {
-    "context": "Editor && vim_operator == c",
-    "bindings": {
-      "c": "vim::CurrentLine",
-      "a": "editor::ToggleCodeActions",
-    },
-  },
 
   // completions: tab/enter keep their normal meaning, confirm explicitly
   {
@@ -407,6 +394,25 @@
     "bindings": {
       "b": "vim::MiniBrackets",
       "q": "vim::MiniQuotes",
+    },
+  },
+
+  // ctrl-j/k in completion and code action menus (blink.cmp style);
+  // must come after the insert mode block, which binds ctrl-k to digraphs
+  {
+    "context": "Editor && (showing_completions || showing_code_actions)",
+    "bindings": {
+      "ctrl-j": "editor::ContextMenuNext",
+      "ctrl-k": "editor::ContextMenuPrevious",
+    },
+  },
+
+  // ctrl-j/k in pickers: file finder, tab switcher, command palette (telescope style)
+  {
+    "context": "Picker > Editor",
+    "bindings": {
+      "ctrl-j": "menu::SelectNext",
+      "ctrl-k": "menu::SelectPrevious",
     },
   },
 ]
