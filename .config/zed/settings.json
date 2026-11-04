@@ -7,6 +7,15 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "languages": {
+    "Markdown": {
+      "colorize_brackets": false
+    }
+  },
+  "buffer_font_family": "JetBrains Mono",
+  "terminal": {
+    
+  },
   "agent_ui_font_size": 15.0,
   "buffer_line_height": "comfortable",
   "tabs": {
@@ -22,11 +31,14 @@
   "auto_update": false,
   "accessible_mode": false,
   "markdown_preview": {
-
+    "limit_content_width": false,
+    "open_markdown_files_in_preview": false,
+    "font_family": "IBM Plex Sans",
+    "font_size": 16.0,
+    "heading_font_weight": 500.0
   },
   "base_keymap": "TextMate",
   "ui_font_family": "JetBrains Mono",
-  "buffer_font_family": "JetBrains Mono",
   "agent_servers": {
     "opencode": {
       "type": "registry"
@@ -79,8 +91,8 @@
   "ui_font_size": 16.0,
   "buffer_font_size": 15.0,
   "theme": {
-    "mode": "dark",
-    "light": "Gruvbox Light Hard",
-    "dark": "Noctalia Dark",
+    "mode": "light",
+    "light": "Ayu Light",
+    "dark": "Gruvbox Dark Hard",
   },
 }
