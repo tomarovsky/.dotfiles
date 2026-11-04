@@ -179,3 +179,9 @@ else
 fi
 unset __mamba_setup
 # <<< mamba initialize <<<
+
+# Android SDK
+export ANDROID_HOME=$HOME/Android/Sdk
+export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools
+
+alias gw='JAVA_HOME=/usr/lib/jvm/java-17-openjdk ./gradlew'
