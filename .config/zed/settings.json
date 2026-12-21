@@ -64,6 +64,11 @@
     "dock": "left"
   },
   "agent": {
+    "commit_message_model": {
+      "provider": "llama.cpp",
+      "model": "qwen-local",
+      "enable_thinking": false
+    },
     "threads_sidebar": {
       "position": "right"
     },
