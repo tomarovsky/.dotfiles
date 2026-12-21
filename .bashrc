@@ -154,6 +154,9 @@ export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-
 alias gw='JAVA_HOME=/usr/lib/jvm/java-17-openjdk ./gradlew'
 
 
+# llm
+alias commit_model='llama-server -m ~/models/llm/Qwen3.5-4B-heretic-Q6_K.gguf --alias Qwen3.5-4B-heretic-Q6_K -ngl 99 -c 32768 -t 8 --host 127.0.0.1 --port 8080 --temp 0.3 --reasoning-budget 0'
+
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
 __conda_setup="$('/home/toma/miniconda3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
@@ -168,4 +171,5 @@ else
 fi
 unset __conda_setup
 # <<< conda initialize <<<
+
 
